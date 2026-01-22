@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zyklus- & Eisprungrechner – Freundliches MVP</title>
+  <meta name="description" content="Freundlicher Zyklus- und Eisprungrechner mit vier Werbeflächen und DSGVO-konformer Einwilligung." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🌸</span>
+      <span class="brand-text">Zyklus- &amp; Eisprungrechner</span>
+    </div>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#rechner" class="nav-link">Rechner</a>
+      <a href="#hinweise" class="nav-link">Hinweise</a>
+      <a href="#werbung" class="nav-link">Werbeflächen</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1><span class="hl">Finde dein fruchtbares Fenster</span> – einfach & freundlich</h1>
+        <p>Gib den ersten Tag deiner letzten Periode und deine durchschnittliche Zykluslänge ein. Wir schätzen dein fruchtbares Zeitfenster und den Eisprung – in Sekunden.</p>
+        <a href="#rechner" class="btn btn-hero">Jetzt berechnen</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="flower"></div>
+        <div class="bubble b1"></div>
+        <div class="bubble b2"></div>
+        <div class="bubble b3"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOP AD -->
+  <section id="ad-top" class="ad-slot ad-top" aria-label="Werbefläche oben">
+    <div class="ad-placeholder">Werbefläche – oben (728×90 oder responsive)</div>
+  </section>
+
+  <div class="layout">
+    <!-- LEFT AD -->
+    <aside id="ad-left" class="ad-slot ad-left" aria-label="Werbefläche links">
+      <div class="ad-placeholder">Werbefläche – links (160×600)</div>
+    </aside>
+
+    <main class="content" role="main">
+      <section id="rechner" class="card calc" aria-describedby="calc-help">
+        <h2 class="h">Rechner</h2>
+        <p class="disclaimer" role="note">⚠️ Dieser Rechner dient <strong>ausschließlich Informationszwecken</strong> und ersetzt keine medizinische Beratung. Er ist <strong>nicht zur Verhütung</strong> geeignet.</p>
+        <form id="calc-form" class="calc-form">
+          <div class="grid">
+            <div class="field">
+              <label for="lastPeriod">Erster Tag der letzten Periode</label>
+              <input type="date" id="lastPeriod" name="lastPeriod" required />
+            </div>
+            <div class="field">
+              <label for="cycleLength">Durchschnittliche Zykluslänge (Tage)</label>
+              <input type="number" id="cycleLength" name="cycleLength" value="28" min="20" max="45" required />
+            </div>
+            <div class="field">
+              <label for="lutealPhase">Lutealphase (Tage, optional – Standard 14)</label>
+              <input type="number" id="lutealPhase" name="lutealPhase" placeholder="14" min="10" max="17" />
+            </div>
+          </div>
+          <button type="submit" class="btn">Berechnen</button>
+          <p id="calc-help" class="help-text">Standardannahme: Eisprung ca. <em>14 Tage vor nächster Periode</em>. Individuelle Abweichungen sind möglich.</p>
+        </form>
+      </section>
+
+      <section id="results" class="results" aria-live="polite" aria-atomic="true"></section>
+
+      <section id="hinweise" class="card">
+        <h2 class="h">Hinweise &amp; Methodik</h2>
+        <ul>
+          <li>Ovulation ≈ <code>Start letzte Periode + (Zykluslänge − Lutealphase)</code> (Standard Lutealphase: 14 Tage).</li>
+          <li>Fruchtbares Fenster ≈ <code>Ovulation − 5 Tage</code> bis <code>Ovulation + 1 Tag</code>.</li>
+          <li>Nächste Periode(n): Start letzte Periode + n × Zykluslänge.</li>
+        </ul>
+      </section>
+
+      <section id="werbung" class="card">
+        <h2 class="h">Werbeflächen &amp; Affiliate-Hinweis</h2>
+        <p>Die Bereiche oben, unten sowie links und rechts können Amazon‑Produktlinks/Banner enthalten. Das Laden erfolgt erst nach Einwilligung (DSGVO).</p>
+        <p class="affiliate-note"><strong>Transparenz:</strong> Als Amazon‑Partner verdienen wir an qualifizierten Verkäufen.</p>
+        <div class="consent-actions">
+          <button id="accept-ads" class="btn btn-secondary">Werbung laden (Einwilligen)</button>
+          <button id="decline-ads" class="btn btn-ghost">Werbung blockieren</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- RIGHT AD -->
+    <aside id="ad-right" class="ad-slot ad-right" aria-label="Werbefläche rechts">
+      <div class="ad-placeholder">Werbefläche – rechts (160×600)</div>
+    </aside>
+  </div>
+
+  <!-- BOTTOM AD -->
+  <section id="ad-bottom" class="ad-slot ad-bottom" aria-label="Werbefläche unten">
+    <div class="ad-placeholder">Werbefläche – unten (728×90 oder responsive)</div>
+  </section>
+
+  <!-- Sticky CTA (mobile) -->
+  <div class="sticky-cta">
+    <a href="#rechner" class="btn btn-secondary">Jetzt berechnen</a>
+  </div>
+
+  <footer class="footer" role="contentinfo">
+    <div>
+      <strong>Hinweis:</strong> Die Ergebnisse sind Näherungen und ersetzen keine ärztliche Beratung.
+    </div>
+    <div class="legal">
+      <span>© 2026 Zyklusrechner</span>
+      <a href="#" aria-label="Impressum (Platzhalter)">Impressum</a>
+      <a href="#" aria-label="Datenschutz (Platzhalter)">Datenschutz</a>
+    </div>
+  </footer>
+
+  <!-- Consent Banner -->
+  <div id="consent-banner" class="consent-banner" role="dialog" aria-live="polite" aria-modal="true" aria-label="Cookie- und Werbe-Einwilligung" hidden>
+    <div class="consent-content">
+      <p>Wir verwenden <strong>Marketing-/Affiliate-Inhalte</strong> von Amazon, die Cookies setzen können. Bitte stimme zu, damit wir Werbung laden dürfen. Du kannst deine Entscheidung jederzeit ändern.</p>
+      <div class="consent-buttons">
+        <button id="consent-accept" class="btn btn-secondary">Einverstanden</button>
+        <button id="consent-decline" class="btn btn-ghost">Ablehnen</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
