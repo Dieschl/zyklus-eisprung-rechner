@@ -59,15 +59,46 @@ function getConsent(){ try{ const v = JSON.parse(localStorage.getItem(CONSENT_KE
 function showBanner(){ banner.hidden = false; document.body.classList.add('has-consent-banner'); }
 function hideBanner(){ banner.hidden = true; document.body.classList.remove('has-consent-banner'); }
 
+
 function loadAds(){
-  const adSlots = [
-    { id: 'ad-top', html: `<a href="#" rel="sponsored noopener" target="_blank" class="ad-link">Amazon‑Beispielbanner (oben)</a>` },
-    { id: 'ad-left', html: `<a href="#" rel="sponsored noopener" target="_blank" class="ad-link">Amazon‑Produktlink (links)</a>` },
-    { id: 'ad-right', html: `<a href="https://amzn.to/3M48MOA" target="_blank" class="ad-link">Amazon‑Produktlink (rechts)</a>` },
-    { id: 'ad-bottom', html: `<a href="#" rel="sponsored noopener" target="_blank" class="ad-link">Amazon‑Beispielbanner (unten)</a>` },
+  // Deine vier Amazon-Kurzlinks
+  const links = [
+    'https://amzn.to/49Iaq1v',
+    'https://amzn.to/4bjqojH',
+    'https://amzn.to/4rk5qWR',
+    'https://amzn.to/49V1yo5'
   ];
-  adSlots.forEach(s => { const slot = document.getElementById(s.id); if(slot){ slot.innerHTML = s.html; } });
+
+  // Optional: Reihenfolge mischen (entfernen, wenn fixe Reihenfolge gewünscht)
+  (function shuffle(arr){
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+  })(links);
+
+  // Hilfsfunktion: generiert den HTML-Anchor für einen Link
+  const makeAd = (url, label = 'Jetzt bei Amazon ansehen') => `
+    ${url}
+      ${label}
+    </a>
+  `;
+
+  // Slots definieren und nacheinander mit je einem Link befüllen
+  const adSlots = [
+    { id: 'ad-top',    html: makeAd(links[0], 'Empfohlen auf Amazon') },
+    { id: 'ad-left',   html: makeAd(links[1], 'Produkt entdecken') },
+    { id: 'ad-right',  html: makeAd(links[2], 'Jetzt ansehen') },
+    { id: 'ad-bottom', html: makeAd(links[3], 'Mehr auf Amazon') }
+  ];
+
+  adSlots.forEach(s => {
+    const slot = document.getElementById(s.id);
+    if (slot) slot.innerHTML = s.html;
+  });
 }
+``
+
 function clearAds(){ document.querySelectorAll('.ad-slot').forEach(slot => { slot.innerHTML = '<div class="ad-placeholder">Werbung deaktiviert</div>'; }); }
 function initConsent(){ const val = getConsent(); if(val === true){ hideBanner(); loadAds(); } else if(val === false){ hideBanner(); clearAds(); } else { showBanner(); } }
 
