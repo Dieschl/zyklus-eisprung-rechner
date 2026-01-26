@@ -62,61 +62,80 @@ function hideBanner(){ banner.hidden = true; document.body.classList.remove('has
 
 
 
-function loadAds(){
-  // === Amazon Banner (HTML aus PartnerNet) ===
-  // WICHTIG: Den von Amazon gelieferten HTML-Block 1:1 einfügen (nicht verändern).
-  // Tipp: rel="sponsored noopener" und target="_blank" sind meist schon im Snippet enthalten;
-  // falls nicht, kannst du sie im <a>-Tag ergänzen.
 
-  // TOP (728x90 oder responsive)
-  const bannerTop = `
-    <!-- AMAZON BANNER 728x90 (TOP) -->
-    <!-- TODO: Originalen Amazon-Banner-HTML hier einfügen -->
-    <!-- Beispiel-Platzhalter (nur zur Vorschau – später durch echten Code ersetzen): -->
-    https://www.amazon.de/?tag=zykluseisprun-21
-      https://via.placeholder.com/728x90?text=Amazon+Leaderboard+728x90
-    </a>
-  `;
+function loadAds(){
+  // =========================================
+  // Amazon Widgets (Native Shopping Ads / OneJS)
+  // =========================================
+  // Tracking-ID ist fest: zykluseisprun-21
+  // Für echte Widget-Vorschau trage bitte je Slot die adInstanceId ein.
+  // Falls (noch) keine IDs vorhanden sind, greifen die Fallback-Textlinks.
+
+  const WIDGET_BASE = 'https://z-na.amazon-adsystem.com/widgets/onejs?MarketPlace=DE';
+  const TRACKING_ID = 'zykluseisprun-21';
+
+  // 👉 TODO: Hier später deine echten adInstanceId-Werte eintragen (pro Slot eine eigene ID)
+  const AD_IDS = {
+    top:    '', // z.B. '12345678-aaaa-bbbb-cccc-1234567890ab'
+    left:   '',
+    right:  '',
+    bottom: ''
+  };
+
+  // Fallback-Produktlinks (deine vier Voll-Links mit tag=zykluseisprun-21)
+  const FALLBACK = {
+    top:    { url: 'https://www.amazon.de/Weleda-9511-Schwangerschafts%C3%B6l-Pumpspray-100ml/dp/B000VYFD52?tag=zykluseisprun-21',   label: 'Weleda Schwangerschaftsöl – jetzt bei Amazon' },
+    left:   { url: 'https://www.amazon.de/FEMIBION-Babyplanung-Tabletten-28-St%C3%BCck/dp/B07YD4GMWS?tag=zykluseisprun-21',         label: 'Femibion Babyplanung – jetzt bei Amazon' },
+    right:  { url: 'https://www.amazon.de/Clearblue-Schwangerschaftstest-Fr%C3%BChschwangerschaftstests-Schwangerschaftsfr%C3%BChtests-Wochenbestimmung/dp/B0DHHJ7FX6?tag=zykluseisprun-21', label: 'Clearblue Schwangerschaftstest – jetzt bei Amazon' },
+    bottom: { url: 'https://www.amazon.de/BabyFORTE-Schwangerschaft-Stillzeit-Schwangerschaftsvitamine-Fetts%C3%A4uren/dp/B075ZRLRLG?tag=zykluseisprun-21', label: 'BabyFORTE Schwangerschaft & Stillzeit – jetzt bei Amazon' }
+  };
+
+  // Hilfsfunktion: Widget-Container + Script einfügen
+  function injectWidget(slotId, adInstanceId){
+    const slot = document.getElementById(slotId);
+    if (!slot) return;
+
+    // Wenn adInstanceId vorhanden → OneJS laden, sonst Fallback-Textlink
+    if (adInstanceId && adInstanceId.trim().length > 0){
+      // Container leeren
+      slot.innerHTML = `<div class="amzn-widget-container" id="${slotId}-widget"></div>`;
+
+      // Script-Tag dynamisch erzeugen
+      const s = document.createElement('script');
+      // Wichtig: &adInstanceId=… &tracking_id=… (Amazon bindet die ID sonst nicht)
+      s.src = `${WIDGET_BASE}&adInstanceId=${encodeURIComponent(adInstanceId)}&tracking_id=${encodeURIComponent(TRACKING_ID)}`;
+      s.async = true;
+
+      // Script anhängen
+      slot.appendChild(s);
+    } else {
+      // Fallback-Link
+      const fb = FALLBACK[
+        slotId === 'ad-top' ? 'top' :
+        slotId === 'ad-left' ? 'left' :
+        slotId === 'ad-right' ? 'right' : 'bottom'
+      ];
+      slot.innerHTML = `
+        ${fb.url}" rel="sponsored noopener" target="_blank" class="ad-link">
+          ${fb.label}
+        </a>
+      `;
+    }
+  }
+
+  // TOP (728x90 bzw. responsive)
+  injectWidget('ad-top', AD_IDS.top);
 
   // LEFT (160x600)
-  const bannerLeft = `
-    <!-- AMAZON BANNER 160x600 (LEFT) -->
-    <!-- TODO: Originalen Amazon-Banner-HTML hier einfügen -->
-    https://www.amazon.de/?tag=zykluseisprun-21
-      https://via.placeholder.com/160x600?text=Amazon+Skyscraper+160x600
-    </a>
-  `;
+  injectWidget('ad-left', AD_IDS.left);
 
   // RIGHT (160x600)
-  const bannerRight = `
-    <!-- AMAZON BANNER 160x600 (RIGHT) -->
-    <!-- TODO: Originalen Amazon-Banner-HTML hier einfügen -->
-    https://www.amazon.de/?tag=zykluseisprun-21
-      https://via.placeholder.com/160x600?text=Amazon+Skyscraper+160x600
-    </a>
-  `;
+  injectWidget('ad-right', AD_IDS.right);
 
-  // BOTTOM (728x90 oder responsive)
-  const bannerBottom = `
-    <!-- AMAZON BANNER 728x90 (BOTTOM) -->
-    <!-- TODO: Originalen Amazon-Banner-HTML hier einfügen -->
-    https://www.amazon.de/?tag=zykluseisprun-21
-      https://via.placeholder.com/728x90?text=Amazon+Leaderboard+728x90
-    </a>
-  `;
-
-  const ads = [
-    { id: 'ad-top',    html: bannerTop },
-    { id: 'ad-left',   html: bannerLeft },
-    { id: 'ad-right',  html: bannerRight },
-    { id: 'ad-bottom', html: bannerBottom }
-  ];
-
-  ads.forEach(s => {
-    const slot = document.getElementById(s.id);
-    if (slot) slot.innerHTML = s.html;
-  });
+  // BOTTOM (728x90 bzw. responsive)
+  injectWidget('ad-bottom', AD_IDS.bottom);
 }
+
 
 
 function clearAds(){ document.querySelectorAll('.ad-slot').forEach(slot => { slot.innerHTML = '<div class="ad-placeholder">Werbung deaktiviert</div>'; }); }
