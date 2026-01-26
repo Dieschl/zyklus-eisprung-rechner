@@ -3,32 +3,123 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Zyklus- & Eisprungrechner – Freundliches MVP</title>
-  <meta name="description" content="Freundlicher Zyklus- und Eisprungrechner mit vier Werbeflächen und DSGVO-konformer Einwilligung." />
+  <title>Zyklus- & Eisprungrechner – Neutrale Werbekarten</title>
+  <meta name="description" content="Freundlicher Zyklus- & Eisprungrechner mit neutralen Werbekarten (ohne Produktbilder), DSGVO-konform mit Einwilligung.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" /> 
+  <style>
+    /* ---- Helle, freundliche Markenwelt (Pastell) ---- */
+    :root{ --bg:#fff7fb; --surface:#ffffff; --ink:#1f2937; --muted:#4b5563; --brand:#8b5cf6; --brand-600:#7c3aed; --accent:#fb7185; --accent-600:#f43f5e; --line:#ece7f6; }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0; font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif; color:var(--ink); background:linear-gradient(180deg,var(--bg),#fff 40%, #fff);} 
+    a{color:inherit}
+
+    /* Topbar */
+    .topbar{position:sticky; top:0; z-index:30; display:flex; align-items:center; justify-content:space-between; padding:.85rem 1rem; background:rgba(255,255,255,.9); backdrop-filter:saturate(1.1) blur(6px); border-bottom:1px solid var(--line)}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800; color:#312e81; font-family:Nunito,Inter,sans-serif}
+    .logo{font-size:1.3rem}
+    .nav{display:flex; gap:1rem}
+    .nav a{color:#6b7280; text-decoration:none; padding:.25rem .5rem; border-radius:8px}
+    .nav a:hover{color:var(--brand); background:#f3e8ff}
+
+    /* Hero */
+    .hero{background:linear-gradient(180deg,#fdf4ff,#ffffff 65%); border-bottom:1px solid var(--line)}
+    .hero-inner{max-width:1100px; margin:0 auto; padding:32px 16px; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:16px}
+    .hero h1{margin:.2rem 0 .4rem 0; font-family:Nunito,Inter,sans-serif; font-weight:800}
+    .hero .hl{background:linear-gradient(90deg,var(--brand),#f59e0b); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .hero p{color:var(--muted); max-width:56ch}
+    .btn-hero{display:inline-block; background:var(--brand); color:#fff; padding:.65rem 1rem; border-radius:10px; font-weight:700; text-decoration:none}
+    .btn-hero:hover{background:var(--brand-600)}
+    .hero-art{position:relative; min-height:200px}
+    .flower{width:220px; height:220px; border-radius:50%; background:radial-gradient(circle at 60% 40%, #fde68a 0 35%, #f3e8ff 35% 100%); box-shadow:0 10px 30px rgba(124,58,237,.25); position:absolute; right:24px; top:8px; animation:float 6s ease-in-out infinite}
+    .bubble{position:absolute; border-radius:50%; background:radial-gradient(circle at 30% 30%,#fff,#f3e8ff); opacity:.9; animation:float 7s ease-in-out infinite}
+    .b1{width:90px; height:90px; right:160px; top:130px; animation-delay:.2s}
+    .b2{width:60px; height:60px; right:60px; top:190px; animation-delay:.6s}
+    .b3{width:40px; height:40px; right:20px; top:120px; animation-delay:1s}
+    @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+
+    /* Anzeigen-Slots */
+    .ad-slot{display:flex; align-items:center; justify-content:center; background:#faf8ff; border:1px dashed #e9e5ef; color:#6b7280; min-height:70px; border-radius:12px; max-width:100%; overflow:hidden; text-align:center}
+    .ad-top,.ad-bottom{margin:10px auto; max-width:970px}
+
+    /* Layout */
+    .layout{display:grid; grid-template-columns: 240px 1fr 240px; gap:18px; width:100%; max-width:1200px; margin:0 auto; padding:18px}
+    .ad-left,.ad-right{min-height:600px; position:sticky; top:80px}
+    .content{display:flex; flex-direction:column; gap:16px; max-width:780px; margin:0 auto}
+
+    /* Cards & Form */
+    .card{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:18px; box-shadow:0 2px 10px rgba(17,24,39,.04)}
+    .h{font-family:Nunito,Inter,sans-serif; font-weight:800; margin:.1rem 0 .75rem 0}
+    .calc-form .grid{display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:12px}
+    .field{display:grid; gap:6px}
+    label{color:#374151; font-weight:600}
+    input{background:#fff; color:var(--ink); border:1px solid #e5e7eb; border-radius:10px; padding:.65rem .75rem; box-shadow:0 1px 0 rgba(0,0,0,.02)}
+    input:focus{outline:2px solid #e9d5ff; border-color:#d8b4fe}
+
+    .btn{background:var(--brand); color:white; border:none; border-radius:10px; padding:.7rem 1.05rem; font-weight:700; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.06)}
+    .btn:hover{background:var(--brand-600)}
+    .btn-secondary{background:var(--accent)}
+    .btn-secondary:hover{background:var(--accent-600)}
+    .btn-ghost{background:#fff; color:var(--muted); border:1px solid #e5e7eb}
+    .btn-ghost:hover{background:#f9fafb}
+
+    .disclaimer{background:#fff7ed; color:#7c2d12; padding:.6rem .75rem; border-left:4px solid #fb923c; border-radius:8px}
+    .help-text{color:var(--muted); font-size:.95rem}
+
+    /* Ergebnisse */
+    .results .panel{background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:16px; margin-bottom:12px; animation:fadeIn .2s ease both}
+    .results h3{margin-top:0; color:#1f2937}
+    @keyframes fadeIn{from{opacity:0; transform:translateY(4px)} to{opacity:1; transform:none}}
+
+    /* Footer */
+    .footer{display:flex; flex-wrap:wrap; gap:.75rem; align-items:center; justify-content:space-between; padding:16px; color:var(--muted); border-top:1px solid var(--line); background:#fff}
+    .footer a{color:#6b7280}
+    .affiliate-note{color:#6d28d9; background:#f3e8ff; padding:.35rem .5rem; border-radius:8px; display:inline-block}
+
+    /* Consent Banner */
+    .consent-banner{position:fixed; inset:auto 16px 16px 16px; z-index:42}
+    .consent-content{background:#ffffff; border:1px solid var(--line); border-radius:16px; padding:14px; display:flex; flex-wrap:wrap; gap:12px; align-items:center; justify-content:space-between; box-shadow:0 8px 24px rgba(17,24,39,.08)}
+    .consent-buttons{display:flex; gap:8px}
+
+    /* Sticky CTA mobil */
+    .sticky-cta{position:fixed; left:0; right:0; bottom:0; display:none; justify-content:center; padding:10px; background:linear-gradient(180deg,transparent,rgba(255,255,255,.95)); backdrop-filter:blur(6px); z-index:41}
+    .sticky-cta .btn{box-shadow:0 6px 16px rgba(251,113,133,.35)}
+
+    /* ---- Neutrale Werbekarten (ohne Produktbilder) ---- */
+    .ad-card{background:#fdf4ff; border:1px solid #f3e8ff; border-radius:14px; padding:14px; text-align:center; box-shadow:0 1px 4px rgba(0,0,0,.06)}
+    .ad-card-title{font-weight:700; color:#7c3aed; font-size:1rem; margin-bottom:4px}
+    .ad-card-desc{font-size:.9rem; color:#6b7280; margin-bottom:10px}
+    .ad-card-btn{display:inline-block; background:#8b5cf6; color:#fff; padding:.5rem 1rem; border-radius:8px; font-weight:600; text-decoration:none; box-shadow:0 2px 4px rgba(0,0,0,.08)}
+    .ad-card-btn:hover{background:#7c3aed}
+
+    /* Responsive */
+    @media (max-width: 1280px){ .layout{grid-template-columns: 1fr;} .ad-left,.ad-right{display:none} }
+    @media (max-width: 860px){ .hero-inner{grid-template-columns:1fr; gap:10px} .hero-art{min-height:140px} }
+    @media (max-width: 640px){ .calc-form .grid{grid-template-columns:1fr} .sticky-cta{display:flex} .ad-top,.ad-bottom{margin:8px auto} }
+
+    /* Wenn Banner offen ist, etwas Platz unten */
+    body.has-consent-banner{padding-bottom:84px}
+  </style>
 </head>
 <body>
   <header class="topbar" role="banner">
-    <div class="brand">
-      <span class="logo" aria-hidden="true">🌸</span>
-      <span class="brand-text">Zyklus- &amp; Eisprungrechner</span>
-    </div>
+    <div class="brand"><span class="logo">🌸</span><span>Zyklus- &amp; Eisprungrechner</span></div>
     <nav class="nav" aria-label="Hauptnavigation">
-      <a href="#rechner" class="nav-link">Rechner</a>
-      <a href="#hinweise" class="nav-link">Hinweise</a>
-      <a href="#werbung" class="nav-link">Werbeflächen</a>
+      <a href="#rechner">Rechner</a>
+      <a href="#hinweise">Hinweise</a>
+      <a href="#werbung">Werbung</a>
     </nav>
   </header>
 
+  <!-- HERO -->
   <section class="hero">
     <div class="hero-inner">
       <div class="hero-copy">
         <h1><span class="hl">Finde dein fruchtbares Fenster</span> – einfach & freundlich</h1>
         <p>Gib den ersten Tag deiner letzten Periode und deine durchschnittliche Zykluslänge ein. Wir schätzen dein fruchtbares Zeitfenster und den Eisprung – in Sekunden.</p>
-        <a href="#rechner" class="btn btn-hero">Jetzt berechnen</a>
+        <a href="#rechner" class="btn-hero">Jetzt berechnen</a>
       </div>
       <div class="hero-art" aria-hidden="true">
         <div class="flower"></div>
@@ -39,12 +130,14 @@
     </div>
   </section>
 
-  <section id="ad-top" class="ad-slot ad-top" aria-label="Werbefläche oben">
+  <!-- TOP AD -->
+  <section id="ad-top" class="ad-slot ad-top" aria-label="Werbefläche oben (728×90 oder responsive)">
     <div class="ad-placeholder">Werbefläche – oben (728×90 oder responsive)</div>
   </section>
 
   <div class="layout">
-    <aside id="ad-left" class="ad-slot ad-left" aria-label="Werbefläche links">
+    <!-- LEFT AD -->
+    <aside id="ad-left" class="ad-slot ad-left" aria-label="Werbefläche links (160×600)">
       <div class="ad-placeholder">Werbefläche – links (160×600)</div>
     </aside>
 
@@ -85,7 +178,7 @@
 
       <section id="werbung" class="card">
         <h2 class="h">Werbeflächen &amp; Affiliate-Hinweis</h2>
-        <p>Die Bereiche oben, unten sowie links und rechts können Amazon‑Produktlinks/Banner enthalten. Das Laden erfolgt erst nach Einwilligung (DSGVO).</p>
+        <p>In den Bereichen oben, unten sowie links und rechts werden <strong>neutrale Werbekarten</strong> angezeigt (ohne Produktbilder). Das Laden erfolgt erst nach Einwilligung (DSGVO).</p>
         <p class="affiliate-note"><strong>Transparenz:</strong> Als Amazon‑Partner verdienen wir an qualifizierten Verkäufen.</p>
         <div class="consent-actions">
           <button id="accept-ads" class="btn btn-secondary">Werbung laden (Einwilligen)</button>
@@ -94,15 +187,18 @@
       </section>
     </main>
 
-    <aside id="ad-right" class="ad-slot ad-right" aria-label="Werbefläche rechts">
+    <!-- RIGHT AD -->
+    <aside id="ad-right" class="ad-slot ad-right" aria-label="Werbefläche rechts (160×600)">
       <div class="ad-placeholder">Werbefläche – rechts (160×600)</div>
     </aside>
   </div>
 
-  <section id="ad-bottom" class="ad-slot ad-bottom" aria-label="Werbefläche unten">
+  <!-- BOTTOM AD -->
+  <section id="ad-bottom" class="ad-slot ad-bottom" aria-label="Werbefläche unten (728×90 oder responsive)">
     <div class="ad-placeholder">Werbefläche – unten (728×90 oder responsive)</div>
   </section>
 
+  <!-- Sticky CTA (mobile) -->
   <div class="sticky-cta">
     <a href="#rechner" class="btn btn-secondary">Jetzt berechnen</a>
   </div>
@@ -113,17 +209,16 @@
     </div>
     <div class="legal">
       <span>© 2026 Zyklusrechner</span>
-        <a href="legal/impressum.html">Impressum</a> ·
-        <a href="legal/datenschutz.html">Datenschutz</a> ·
-        <a href="legal/cookie-einstellungen.html">Cookie-Einstellungen</a>
+      <a href="/impressum.html" aria-label="Impressum">Impressum</a>
+      <a href="/datenschutz.html" aria-label="Datenschutz">Datenschutz</a>
+      <a href="/cookie-einstellungen.html" aria-label="Cookie-Einstellungen">Cookie‑Einstellungen</a>
     </div>
   </footer>
 
-
-    
+  <!-- Consent Banner -->
   <div id="consent-banner" class="consent-banner" role="dialog" aria-live="polite" aria-modal="true" aria-label="Cookie- und Werbe-Einwilligung" hidden>
     <div class="consent-content">
-      <p>Wir verwenden <strong>Marketing-/Affiliate-Inhalte</strong> von Amazon, die Cookies setzen können. Bitte stimme zu, damit wir Werbung laden dürfen. Du kannst deine Entscheidung jederzeit ändern.</p>
+      <p>Wir verwenden <strong>Marketing-/Affiliate-Inhalte</strong> (neutrale Werbekarten mit Amazon‑Links). Bitte stimme zu, damit wir Werbung laden dürfen. Du kannst deine Entscheidung jederzeit ändern.</p>
       <div class="consent-buttons">
         <button id="consent-accept" class="btn btn-secondary">Einverstanden</button>
         <button id="consent-decline" class="btn btn-ghost">Ablehnen</button>
@@ -131,32 +226,118 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <!-- Template: Neutrale Werbekarten (hidden) -->
+  <div id="ad-top-card" style="display:none">
+    <div class="ad-card">
+      <div class="ad-card-title">Weleda Schwangerschaftsöl</div>
+      <div class="ad-card-desc">Pflege • Massage • Bio</div>
+      https://www.amazon.de/Weleda-9511-Schwangerschafts%C3%B6l-Pumpspray-100ml/dp/B000VYFD52?tag=zykluseisprun-21" class="ad-card-btn" target="_blank" rel="noopener sponsored">Jetzt ansehen</a>
+    </div>
+  </div>
+  <div id="ad-left-card" style="display:none">
+    <div class="ad-card">
+      <div class="ad-card-title">Femibion Babyplanung</div>
+      <div class="ad-card-desc">Folsäure • DHA • Nährstoffe</div>
+      https://www.amazon.de/FEMIBION-Babyplanung-Tabletten-28-St%C3%BCck/dp/B07YD4GMWS?tag=zykluseisprun-21" class="ad-card-btn" target="_blank" rel="noopener sponsored">Jetzt ansehen</a>
+    </div>
+  </div>
+  <div id="ad-right-card" style="display:none">
+    <div class="ad-card">
+      <div class="ad-card-title">Clearblue Schwangerschaftstest</div>
+      <div class="ad-card-desc">Digital • Frühtest</div>
+      https://www.amazon.de/Clearblue-Schwangerschaftstest-Fr%C3%BChschwangerschaftstests-Schwangerschaftsfr%C3%BChtests-Wochenbestimmung/dp/B0DHHJ7FX6?tag=zykluseisprun-21" class="ad-card-btn" target="_blank" rel="noopener sponsored">Jetzt ansehen</a>
+    </div>
+  </div>
+  <div id="ad-bottom-card" style="display:none">
+    <div class="ad-card">
+      <div class="ad-card-title">BabyFORTE Schwangerschaft</div>
+      <div class="ad-card-desc">Folsäure • Omega‑3</div>
+      https://www.amazon.de/BabyFORTE-Schwangerschaft-Stillzeit-Schwangerschaftsvitamine-Fetts%C3%A4uren/dp/B075ZRLRLG?tag=zykluseisprun-21" class="ad-card-btn" target="_blank" rel="noopener sponsored">Jetzt ansehen</a>
+    </div>
+  </div>
+
+  <script>
+    // --------- Utility Funktionen ---------
+    function fmt(date){ return date.toLocaleDateString('de-DE', { weekday:'short', year:'numeric', month:'2-digit', day:'2-digit' }); }
+    function addDays(date, days){ const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate())); d.setUTCDate(d.getUTCDate() + days); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); }
+    function diffDays(a,b){ const ms = (b - a); return Math.round(ms / 86400000); }
+
+    // --------- Rechner ---------
+    function renderResults(model){
+      const el = document.getElementById('results');
+      if(!model){ el.innerHTML = ''; return; }
+      const { lastPeriod, cycleLength, lutealPhase, ovulation, fertileStart, fertileEnd, nextPeriods } = model;
+      el.innerHTML = `
+      <div class="panel">
+        <h3>Deine Berechnung</h3>
+        <ul>
+          <li><strong>Letzter Periodenstart:</strong> ${fmt(lastPeriod)}</li>
+          <li><strong>Zykluslänge:</strong> ${cycleLength} Tage</li>
+          <li><strong>Lutealphase (angenommen):</strong> ${lutealPhase} Tage</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Eisprung (geschätzt)</h3>
+        <p><strong>${fmt(ovulation)}</strong> (${(function(d){if(d>0)return 'in '+d+' Tagen'; if(d<0)return Math.abs(d)+' Tage her'; return 'heute';})(diffDays(new Date(), ovulation))})</p>
+        <p>Fruchtbares Fenster: <strong>${fmt(fertileStart)}</strong> bis <strong>${fmt(fertileEnd)}</strong></p>
+      </div>
+      <div class="panel">
+        <h3>Nächste Periode(n)</h3>
+        <ol>${nextPeriods.map(d => `<li>${fmt(d)}</li>`).join('')}</ol>
+      </div>`;
+    }
+
+    function calculate(){
+      const lastStr = document.getElementById('lastPeriod').value;
+      const cycleLength = parseInt(document.getElementById('cycleLength').value, 10);
+      const lutealInput = document.getElementById('lutealPhase').value;
+      const lutealPhase = lutealInput ? parseInt(lutealInput, 10) : 14; // Standardannahme
+      if(!lastStr || isNaN(cycleLength) || isNaN(lutealPhase)) return;
+      const [y,m,d] = lastStr.split('-').map(Number);
+      const lastPeriod = new Date(y, m-1, d);
+      const ovulation = addDays(lastPeriod, cycleLength - lutealPhase);
+      const fertileStart = addDays(ovulation, -5);
+      const fertileEnd = addDays(ovulation, +1);
+      const nextPeriods = [1,2,3].map(i => addDays(lastPeriod, i * cycleLength));
+      return { lastPeriod, cycleLength, lutealPhase, ovulation, fertileStart, fertileEnd, nextPeriods };
+    }
+
+    const form = document.getElementById('calc-form');
+    form.addEventListener('submit', (e)=>{ e.preventDefault(); const model = calculate(); renderResults(model); });
+
+    // --------- Consent & Ads ---------
+    const CONSENT_KEY = 'ads_consent_v1';
+    const banner = document.getElementById('consent-banner');
+    const acceptBtn = document.getElementById('consent-accept');
+    const declineBtn = document.getElementById('consent-decline');
+    const acceptAdsBtn = document.getElementById('accept-ads');
+    const declineAdsBtn = document.getElementById('decline-ads');
+
+    function setConsent(val){ localStorage.setItem(CONSENT_KEY, JSON.stringify({ value: !!val, ts: Date.now() })); }
+    function getConsent(){ try{ const v = JSON.parse(localStorage.getItem(CONSENT_KEY)); return v && v.value; }catch(e){ return null } }
+    function showBanner(){ banner.hidden = false; document.body.classList.add('has-consent-banner'); }
+    function hideBanner(){ banner.hidden = true; document.body.classList.remove('has-consent-banner'); }
+
+    function loadAds(){
+      const ads = [
+        { id: 'ad-top',    html: document.querySelector('#ad-top-card').innerHTML },
+        { id: 'ad-left',   html: document.querySelector('#ad-left-card').innerHTML },
+        { id: 'ad-right',  html: document.querySelector('#ad-right-card').innerHTML },
+        { id: 'ad-bottom', html: document.querySelector('#ad-bottom-card').innerHTML }
+      ];
+      ads.forEach(a => { const slot = document.getElementById(a.id); if (slot) slot.innerHTML = a.html; });
+    }
+
+    function clearAds(){ document.querySelectorAll('.ad-slot').forEach(slot => { slot.innerHTML = '<div class="ad-placeholder">Werbung deaktiviert</div>'; }); }
+
+    function initConsent(){ const val = getConsent(); if(val === true){ hideBanner(); loadAds(); } else if(val === false){ hideBanner(); clearAds(); } else { showBanner(); } }
+
+    acceptBtn?.addEventListener('click', ()=>{ setConsent(true); hideBanner(); loadAds(); });
+    declineBtn?.addEventListener('click', ()=>{ setConsent(false); hideBanner(); clearAds(); });
+    acceptAdsBtn?.addEventListener('click', ()=>{ setConsent(true); loadAds(); });
+    declineAdsBtn?.addEventListener('click', ()=>{ setConsent(false); clearAds(); });
+
+    initConsent();
+  </script>
 </body>
 </html>
-
-
-<!-- Hidden ad card templates -->
-
-<div class="ad-card">
-  <div class="ad-card-title">Weleda Schwangerschaftsöl</div>
-  <div class="ad-card-desc">Pflege • Massage • Bio</div>
-  https://www.amazon.de/Weleda-9511-Schwangerschafts%C3%B6l-Pumpspray-100ml/dp/B000VYFD52?tag=zykluseisprun-21" 
-     class="ad-card-btn" target="_blank" rel="noopener sponsored">
-     Jetzt ansehen
-  </a>
-</div>
-
-
-<div id="ad-left-card" style="display:none">
-  ... Femibion-Ad-Card ...
-</div>
-
-<div id="ad-right-card" style="display:none">
-  ... Clearblue-Ad-Card ...
-</div>
-
-<div id="ad-bottom-card" style="display:none">
-  ... BabyFORTE-Ad-Card ...
-</div>
-
