@@ -63,78 +63,21 @@ function hideBanner(){ banner.hidden = true; document.body.classList.remove('has
 
 
 
+
 function loadAds(){
-  // =========================================
-  // Amazon Widgets (Native Shopping Ads / OneJS)
-  // =========================================
-  // Tracking-ID ist fest: zykluseisprun-21
-  // Für echte Widget-Vorschau trage bitte je Slot die adInstanceId ein.
-  // Falls (noch) keine IDs vorhanden sind, greifen die Fallback-Textlinks.
+  const ads = [
+    { id: 'ad-top', html: document.querySelector('#ad-top-card').innerHTML },
+    { id: 'ad-left', html: document.querySelector('#ad-left-card').innerHTML },
+    { id: 'ad-right', html: document.querySelector('#ad-right-card').innerHTML },
+    { id: 'ad-bottom', html: document.querySelector('#ad-bottom-card').innerHTML }
+  ];
 
-  const WIDGET_BASE = 'https://z-na.amazon-adsystem.com/widgets/onejs?MarketPlace=DE';
-  const TRACKING_ID = 'zykluseisprun-21';
-
-  // 👉 TODO: Hier später deine echten adInstanceId-Werte eintragen (pro Slot eine eigene ID)
-  const AD_IDS = {
-    top:    '', // z.B. '12345678-aaaa-bbbb-cccc-1234567890ab'
-    left:   '',
-    right:  '',
-    bottom: ''
-  };
-
-  // Fallback-Produktlinks (deine vier Voll-Links mit tag=zykluseisprun-21)
-  const FALLBACK = {
-    top:    { url: 'https://www.amazon.de/Weleda-9511-Schwangerschafts%C3%B6l-Pumpspray-100ml/dp/B000VYFD52?tag=zykluseisprun-21',   label: 'Weleda Schwangerschaftsöl – jetzt bei Amazon' },
-    left:   { url: 'https://www.amazon.de/FEMIBION-Babyplanung-Tabletten-28-St%C3%BCck/dp/B07YD4GMWS?tag=zykluseisprun-21',         label: 'Femibion Babyplanung – jetzt bei Amazon' },
-    right:  { url: 'https://www.amazon.de/Clearblue-Schwangerschaftstest-Fr%C3%BChschwangerschaftstests-Schwangerschaftsfr%C3%BChtests-Wochenbestimmung/dp/B0DHHJ7FX6?tag=zykluseisprun-21', label: 'Clearblue Schwangerschaftstest – jetzt bei Amazon' },
-    bottom: { url: 'https://www.amazon.de/BabyFORTE-Schwangerschaft-Stillzeit-Schwangerschaftsvitamine-Fetts%C3%A4uren/dp/B075ZRLRLG?tag=zykluseisprun-21', label: 'BabyFORTE Schwangerschaft & Stillzeit – jetzt bei Amazon' }
-  };
-
-  // Hilfsfunktion: Widget-Container + Script einfügen
-  function injectWidget(slotId, adInstanceId){
-    const slot = document.getElementById(slotId);
-    if (!slot) return;
-
-    // Wenn adInstanceId vorhanden → OneJS laden, sonst Fallback-Textlink
-    if (adInstanceId && adInstanceId.trim().length > 0){
-      // Container leeren
-      slot.innerHTML = `<div class="amzn-widget-container" id="${slotId}-widget"></div>`;
-
-      // Script-Tag dynamisch erzeugen
-      const s = document.createElement('script');
-      // Wichtig: &adInstanceId=… &tracking_id=… (Amazon bindet die ID sonst nicht)
-      s.src = `${WIDGET_BASE}&adInstanceId=${encodeURIComponent(adInstanceId)}&tracking_id=${encodeURIComponent(TRACKING_ID)}`;
-      s.async = true;
-
-      // Script anhängen
-      slot.appendChild(s);
-    } else {
-      // Fallback-Link
-      const fb = FALLBACK[
-        slotId === 'ad-top' ? 'top' :
-        slotId === 'ad-left' ? 'left' :
-        slotId === 'ad-right' ? 'right' : 'bottom'
-      ];
-      slot.innerHTML = `
-        ${fb.url}" rel="sponsored noopener" target="_blank" class="ad-link">
-          ${fb.label}
-        </a>
-      `;
-    }
-  }
-
-  // TOP (728x90 bzw. responsive)
-  injectWidget('ad-top', AD_IDS.top);
-
-  // LEFT (160x600)
-  injectWidget('ad-left', AD_IDS.left);
-
-  // RIGHT (160x600)
-  injectWidget('ad-right', AD_IDS.right);
-
-  // BOTTOM (728x90 bzw. responsive)
-  injectWidget('ad-bottom', AD_IDS.bottom);
+  ads.forEach(a => {
+    const slot = document.getElementById(a.id);
+    if (slot) slot.innerHTML = a.html;
+  });
 }
+
 
 
 
