@@ -63,7 +63,7 @@ function loadAds(){
   const adSlots = [
     { id: 'ad-top', html: `<a href="#" rel="sponsored noopener" target="_blank" class="ad-link">Amazon‑Beispielbanner (oben)</a>` },
     { id: 'ad-left', html: `<a href="#" rel="sponsored noopener" target="_blank" class="ad-link">Amazon‑Produktlink (links)</a>` },
-    { id: 'ad-right', html: `<a href="#" rel="sponsored noopener" target="_blank" class="ad-link">Amazon‑Produktlink (rechts)</a>` },
+    { id: 'ad-right', html: `<a href="https://amzn.to/3M48MOA" target="_blank" class="ad-link">Amazon‑Produktlink (rechts)</a>` },
     { id: 'ad-bottom', html: `<a href="#" rel="sponsored noopener" target="_blank" class="ad-link">Amazon‑Beispielbanner (unten)</a>` },
   ];
   adSlots.forEach(s => { const slot = document.getElementById(s.id); if(slot){ slot.innerHTML = s.html; } });
